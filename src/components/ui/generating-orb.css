@@ -1,0 +1,110 @@
+.generating-orb {
+  position: relative;
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(20, 17, 35, 0.8), transparent 72%);
+}
+
+.generating-orb[data-playback="pause"] *,
+.generating-orb[data-playback="pause"]::before {
+  animation-play-state: paused;
+}
+
+.generating-orb__halo {
+  position: absolute;
+  width: 68%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: blur(12px);
+  opacity: var(--generating-opacity, 0.4);
+  animation: generating-orb-breathe var(--generating-speed, 2000ms) ease-in-out infinite alternate;
+  scale: var(--generating-depth, 1);
+}
+
+.generating-orb__halo--outer {
+  background: radial-gradient(circle, var(--generating-halo, #ad5fff), transparent 70%);
+  transform: scale(1.35);
+}
+
+.generating-orb__halo--inner {
+  background: radial-gradient(circle, var(--generating-halo-alt, #d60a47), transparent 72%);
+  animation-delay: calc(var(--generating-stagger, 100ms) * -1);
+  transform: scale(1.05);
+}
+
+.generating-orb__core {
+  z-index: 1;
+  width: 39%;
+  aspect-ratio: 1;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 26%, var(--generating-highlight, #fff), transparent 12%),
+    radial-gradient(circle at 38% 30%, var(--generating-halo, #ad5fff), transparent 46%),
+    radial-gradient(circle at 68% 72%, var(--generating-core-alt, #311e80), transparent 52%),
+    radial-gradient(circle, var(--generating-core, #471eec), #0c0819 78%);
+  box-shadow:
+    inset -8px -10px 20px rgba(0, 0, 0, 0.64),
+    inset 4px 4px 14px rgba(255, 255, 255, 0.22),
+    0 0 30px color-mix(in srgb, var(--generating-halo, #ad5fff) 54%, transparent);
+  animation: generating-orb-core var(--generating-speed, 2000ms) ease-in-out infinite alternate;
+}
+
+.generating-orb__orbit {
+  position: absolute;
+  width: 74%;
+  height: 34%;
+  border: 1px solid color-mix(in srgb, var(--generating-halo, #ad5fff) 65%, transparent);
+  border-radius: 50%;
+  filter: drop-shadow(0 0 5px var(--generating-halo, #ad5fff));
+  animation: generating-orb-orbit var(--generating-speed, 2000ms) linear infinite;
+}
+
+.generating-orb__orbit--one {
+  transform: rotate(34deg);
+}
+
+.generating-orb__orbit--two {
+  border-color: color-mix(in srgb, var(--generating-halo-alt, #d60a47) 62%, transparent);
+  animation-delay: var(--generating-stagger, 100ms);
+  animation-direction: reverse;
+  transform: rotate(-42deg) scale(0.82);
+}
+
+.generating-orb__text {
+  position: absolute;
+  z-index: 2;
+  bottom: 9%;
+  color: var(--generating-text, #fff);
+  font-size: calc(11px * var(--generating-text-size, 1));
+  font-weight: 500;
+  letter-spacing: var(--generating-tracking, 0.08em);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.9);
+}
+
+@keyframes generating-orb-breathe {
+  from { opacity: calc(var(--generating-opacity, 0.4) * 0.55); transform: scale(0.92); }
+  to { opacity: 0.9; transform: scale(1.2); }
+}
+
+@keyframes generating-orb-core {
+  from { transform: scale(0.92); }
+  to { transform: scale(var(--generating-pop, 1.15)); }
+}
+
+@keyframes generating-orb-orbit {
+  from { rotate: 0deg; }
+  to { rotate: 360deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .generating-orb *,
+  .generating-orb::before {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

@@ -1,0 +1,213 @@
+/* Kyorah custom geometric lettering — no external font or image dependency. */
+.kyorah-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  color: #f8faff;
+  text-decoration: none;
+}
+
+.kyorah-symbol-frame {
+  display: inline-grid;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.045);
+  color: currentColor;
+}
+
+.kyorah-symbol {
+  display: block;
+  width: 27px;
+  height: 27px;
+}
+
+.kyorah-wordmark {
+  --glyph-stroke: 0.105em;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.19em;
+  height: 1em;
+  color: currentColor;
+  font-size: 17px;
+  line-height: 1;
+}
+
+.kyorah-glyph {
+  position: relative;
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 0.86em;
+  height: 1em;
+  color: inherit;
+}
+
+.kyorah-glyph-k::before,
+.kyorah-glyph-k::after,
+.kyorah-glyph-y::before,
+.kyorah-glyph-r::before,
+.kyorah-glyph-r::after,
+.kyorah-glyph-a::before,
+.kyorah-glyph-h::before,
+.kyorah-glyph-f::before,
+.kyorah-glyph-u::before,
+.kyorah-glyph-s::before,
+.kyorah-glyph-i::before,
+.kyorah-glyph-i::after,
+.kyorah-glyph-n::before,
+.kyorah-glyph-e::before {
+  position: absolute;
+  content: "";
+  background: currentColor;
+}
+
+/* K */
+.kyorah-glyph-k { width: 0.85em; }
+.kyorah-glyph-k::before { inset: 0 auto 0 0; width: var(--glyph-stroke); }
+.kyorah-glyph-k::after {
+  inset: 0;
+  clip-path: polygon(68% 0, 83% 0, 33% 50%, 85% 100%, 70% 100%, 18% 50%);
+}
+
+/* Y */
+.kyorah-glyph-y { width: 0.94em; }
+.kyorah-glyph-y::before {
+  inset: 0;
+  clip-path: polygon(0 0, 15% 0, 50% 46%, 85% 0, 100% 0, 55.8% 57%, 55.8% 100%, 44.2% 100%, 44.2% 57%);
+}
+
+/* O — the lower-left opening is part of the original Kyorah signature. */
+.kyorah-glyph-o {
+  width: 0.96em;
+  box-sizing: border-box;
+  border: var(--glyph-stroke) solid currentColor;
+  border-radius: 0.26em;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 80%, 25% 80%, 25% 65%, 0 65%);
+}
+
+/* R */
+.kyorah-glyph-r { width: 0.98em; }
+.kyorah-glyph-r::before {
+  top: 0;
+  left: 0;
+  width: 94%;
+  height: 0.52em;
+  box-sizing: border-box;
+  border: var(--glyph-stroke) solid currentColor;
+  border-left: 0;
+  border-radius: 0 0.26em 0.26em 0;
+  background: transparent;
+}
+.kyorah-glyph-r::after {
+  inset: 0;
+  clip-path: polygon(60% 48%, 73% 48%, 100% 100%, 87% 100%);
+}
+
+/* A — intentionally without a crossbar. */
+.kyorah-glyph-a { width: 1.06em; }
+.kyorah-glyph-a::before {
+  inset: 0;
+  clip-path: polygon(44% 0, 56% 0, 100% 100%, 88.5% 100%, 50% 13%, 11.5% 100%, 0 100%);
+}
+
+/* H */
+.kyorah-glyph-h {
+  width: 0.9em;
+  box-sizing: border-box;
+  border-right: var(--glyph-stroke) solid currentColor;
+  border-left: var(--glyph-stroke) solid currentColor;
+}
+.kyorah-glyph-h::before {
+  top: 50%;
+  right: 0;
+  left: 0;
+  height: var(--glyph-stroke);
+  transform: translateY(-50%);
+}
+
+/* FUSION CORE glyphs, drawn with the same stroke and geometric language. */
+.kyorah-glyph-f { width: 0.72em; }
+.kyorah-glyph-f::before {
+  inset: 0;
+  background:
+    linear-gradient(currentColor 0 0) left top / 100% var(--glyph-stroke) no-repeat,
+    linear-gradient(currentColor 0 0) left center / 78% var(--glyph-stroke) no-repeat,
+    linear-gradient(currentColor 0 0) left top / var(--glyph-stroke) 100% no-repeat;
+}
+
+.kyorah-glyph-u {
+  width: 0.82em;
+  box-sizing: border-box;
+  border: var(--glyph-stroke) solid currentColor;
+  border-top: 0;
+  border-radius: 0 0 0.22em 0.22em;
+}
+
+.kyorah-glyph-s { width: 0.78em; }
+.kyorah-glyph-s::before {
+  inset: 0;
+  clip-path: polygon(0 0, 100% 0, 100% 14%, 17% 14%, 17% 42%, 100% 42%, 100% 100%, 0 100%, 0 86%, 83% 86%, 83% 57%, 0 57%);
+}
+
+.kyorah-glyph-i { width: 0.42em; }
+.kyorah-glyph-i::before { top: 0; bottom: 0; left: 50%; width: var(--glyph-stroke); transform: translateX(-50%); }
+.kyorah-glyph-i::after { top: 0; left: 0; width: 100%; height: var(--glyph-stroke); box-shadow: 0 calc(1em - var(--glyph-stroke)) 0 currentColor; }
+
+.kyorah-glyph-n { width: 0.86em; }
+.kyorah-glyph-n::before {
+  inset: 0;
+  clip-path: polygon(0 0, 14% 0, 86% 72%, 86% 0, 100% 0, 100% 100%, 86% 100%, 14% 28%, 14% 100%, 0 100%);
+}
+
+.kyorah-glyph-c {
+  width: 0.82em;
+  box-sizing: border-box;
+  border: var(--glyph-stroke) solid currentColor;
+  border-right-color: transparent;
+  border-radius: 0.25em 0 0 0.25em;
+}
+
+.kyorah-glyph-e { width: 0.76em; }
+.kyorah-glyph-e::before {
+  inset: 0;
+  background:
+    linear-gradient(currentColor 0 0) left top / 100% var(--glyph-stroke) no-repeat,
+    linear-gradient(currentColor 0 0) left center / 78% var(--glyph-stroke) no-repeat,
+    linear-gradient(currentColor 0 0) left bottom / 100% var(--glyph-stroke) no-repeat,
+    linear-gradient(currentColor 0 0) left top / var(--glyph-stroke) 100% no-repeat;
+}
+
+.kyorah-glyph-space { width: 0.38em; }
+
+.kyorah-fusion-wordmark {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.42em;
+  color: #fff;
+}
+
+.kyorah-fusion-wordmark > .kyorah-wordmark:first-child {
+  font-size: clamp(24px, 2.8vw, 36px);
+  gap: 0.23em;
+}
+
+.kyorah-fusion-wordmark > .kyorah-wordmark-subtitle {
+  --glyph-stroke: 0.12em;
+  gap: 0.22em;
+  margin-left: 0.08em;
+  color: #a9caff;
+  font-size: clamp(8px, 0.75vw, 10px);
+}
+
+@media (max-width: 640px) {
+  .kyorah-wordmark { font-size: 15px; }
+  .kyorah-brand { gap: 9px; }
+  .kyorah-symbol-frame { flex-basis: 35px; width: 35px; height: 35px; }
+  .kyorah-symbol { width: 25px; height: 25px; }
+}

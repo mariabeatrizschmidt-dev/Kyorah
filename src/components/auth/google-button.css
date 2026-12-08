@@ -1,0 +1,224 @@
+/* =====================================================
+   KYORAH EXODUM — GOOGLE AUTH BUTTON
+   Animated Hover Border Gradient
+   ===================================================== */
+
+.google-gradient-button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  width: 100%;
+  min-height: 54px;
+  align-items: center;
+  justify-content: center;
+  padding: 1px;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  color: #f4f7f6;
+  cursor: pointer;
+  transition:
+    transform 240ms ease,
+    box-shadow 240ms ease,
+    opacity 240ms ease;
+}
+
+.google-gradient-button::before {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  inset: -150%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    #5cf2d8 55deg,
+    #2cd69a 125deg,
+    rgba(255, 255, 255, 0.7) 185deg,
+    #5cf2d8 245deg,
+    transparent 305deg
+  );
+  opacity: 0;
+  transition: opacity 280ms ease;
+}
+
+.google-gradient-button:hover:not(:disabled)::before,
+.google-gradient-button:focus-visible::before {
+  opacity: 0.9;
+  animation: google-border-rotate 3.2s linear infinite;
+}
+
+.google-gradient-border {
+  position: absolute;
+  z-index: -1;
+  inset: 1px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    180deg,
+    rgba(24, 28, 30, 0.96),
+    rgba(12, 15, 16, 0.98)
+  );
+}
+
+.google-gradient-content {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-height: 52px;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 7px 9px 7px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 9999px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.055),
+    rgba(255, 255, 255, 0.02)
+  );
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  color: #eef4f3;
+  font-size: 13.5px;
+  font-weight: 520;
+  letter-spacing: 0.005em;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  transition:
+    background 240ms ease,
+    border-color 240ms ease,
+    color 240ms ease;
+}
+
+.google-gradient-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.42),
+    0 0 26px rgba(72, 232, 196, 0.14);
+}
+
+.google-gradient-button:hover:not(:disabled)
+.google-gradient-content {
+  border-color: rgba(118, 244, 216, 0.28);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.09),
+    rgba(255, 255, 255, 0.03)
+  );
+}
+
+.google-gradient-button:active:not(:disabled) {
+  transform: scale(0.988);
+}
+
+.google-gradient-button:disabled {
+  cursor: wait;
+  opacity: 0.78;
+}
+
+.google-gradient-button:focus-visible {
+  outline: 2px solid #6ae8cd;
+  outline-offset: 4px;
+}
+
+.google-gradient-button .auth-provider-icon {
+  display: inline-flex;
+  min-width: 19px;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-provider-label {
+  flex: 1;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.auth-provider-arrow {
+  display: inline-flex;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(226, 236, 234, 0.72);
+  transition:
+    transform 240ms ease,
+    background 240ms ease,
+    border-color 240ms ease,
+    color 240ms ease,
+    box-shadow 240ms ease;
+}
+
+.google-gradient-button:hover:not(:disabled) .auth-provider-arrow {
+  transform: translateX(2px);
+  border-color: transparent;
+  background: linear-gradient(135deg, #64f7e1, #2fe0a1);
+  color: #041512;
+  box-shadow: 0 0 18px rgba(72, 238, 198, 0.42);
+}
+
+/* Loading indicator */
+
+.google-button-loader {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 24px;
+  height: 24px;
+}
+
+.google-button-loader span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #6ae8cd;
+  animation: google-loader-pulse 900ms ease-in-out infinite;
+}
+
+.google-button-loader span:nth-child(2) {
+  animation-delay: 150ms;
+}
+
+.google-button-loader span:nth-child(3) {
+  animation-delay: 300ms;
+}
+
+@keyframes google-border-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes google-loader-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.75);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .google-gradient-button,
+  .google-gradient-content {
+    transition: none;
+  }
+
+  .google-gradient-button::before,
+  .google-button-loader span {
+    animation: none !important;
+  }
+
+  .google-gradient-button::before {
+    opacity: 0.7;
+  }
+}
