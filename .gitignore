@@ -36,3 +36,5 @@ Thumbs.db
 
 # Database
 database/authorized-targets.json
+.vercel
+.env*
