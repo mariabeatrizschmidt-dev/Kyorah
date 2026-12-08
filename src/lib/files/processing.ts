@@ -1,4 +1,4 @@
-import { getDocument, OPS } from "pdfjs-dist/legacy/build/pdf.mjs";
+
 import sharp, { type Metadata } from "sharp";
 import { XMLParser, XMLValidator } from "fast-xml-parser";
 import { posix } from "node:path";
@@ -380,6 +380,10 @@ function decodeRtf(input: string) {
 }
 
 async function extractPdf(bytes: Uint8Array) {
+  const { getDocument, OPS } = await import(
+    "pdfjs-dist/legacy/build/pdf.mjs"
+  );
+
   const task = getDocument({
     data: new Uint8Array(bytes),
     isEvalSupported: false,
